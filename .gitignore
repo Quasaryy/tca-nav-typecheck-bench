@@ -1,0 +1,10 @@
+.tcb-stock/
+Patched/
+IOS16Check/.dd/
+.build/
+.swiftpm/
+IOS16Check/.swiftpm/
+stock.txt
+patched.txt
+ios16.txt
+.DS_Store
