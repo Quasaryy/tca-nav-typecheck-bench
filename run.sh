@@ -1,6 +1,6 @@
 #!/bin/bash
 # Measures every variant twice: with swift-navigation 2.11.2 as is, and with swift-navigation.patch,
-# which ranks its `navigationDestination(item:destination:)` backport below SwiftUI's own modifier.
+# which obsoletes its `navigationDestination(item:destination:)` polyfill where SwiftUI ships its own.
 #
 # usage: ./run.sh [simulator name]        (default: iPhone 18 Pro)
 # needs: Xcode, python3, git, and typecheck-budget on PATH or in $TYPECHECK_BUDGET
@@ -24,9 +24,11 @@ cp -R Sources Patched/Sources
 cp Package.resolved Patched/Package.resolved
 sed 's#.package(url: "https://github.com/pointfreeco/swift-navigation", exact: "2.11.2")#.package(path: "swift-navigation")#' \
   Package.swift > Patched/Package.swift
-if [ ! -d Patched/swift-navigation ]; then
+if ! cmp -s swift-navigation.patch Patched/applied.patch; then
+  rm -rf Patched/swift-navigation
   git clone --quiet --depth 1 --branch 2.11.2 https://github.com/pointfreeco/swift-navigation Patched/swift-navigation
   git -C Patched/swift-navigation apply ../../swift-navigation.patch
+  cp swift-navigation.patch Patched/applied.patch
 fi
 
 # Failing variants are expected; keep compiling the other files after the first error.

@@ -31,12 +31,14 @@ reasonable time". The full tables are in [RESULTS.md](RESULTS.md).
 - The deprecated scope is exponential on its own. Neither the wrapper nor the patch helps.
 - With enum scope, the typed property makes no real difference.
 - With enum scope, the remaining growth comes from two equally ranked `navigationDestination(item:)`
-  overloads: SwiftUI's and swift-navigation's backport. The patch ranks the backport lower, and
-  growth becomes linear, as with the wrapper.
+  overloads: SwiftUI's and swift-navigation's polyfill. The patch obsoletes the polyfill where
+  SwiftUI ships its own modifier, and growth becomes linear, as with the wrapper.
 
-The patch also ranks the backport's binding-based overload below the value-based one. With
-`@_disfavoredOverload` alone, closures such as `{ _ in … }` are ambiguous on iOS 16 targets and for
-non-`Hashable` items. [IOS16Check](IOS16Check) covers these calls on an iOS 16 target.
+The patch is the change proposed in
+[swift-navigation#386](https://github.com/pointfreeco/swift-navigation/pull/386). SwiftUI's modifier
+requires a `Hashable` item and the polyfill doesn't, so on iOS 17+ targets the patch is
+source-breaking for non-`Hashable` items. [IOS16Check](IOS16Check) checks that the polyfill still
+covers both kinds of items on an iOS 16 target.
 
 ## Running
 

@@ -1,5 +1,5 @@
 // swift-tools-version: 6.0
-// Checks that the patched backport is still chosen on an iOS 16 deployment target,
+// Checks that the patched polyfill is still chosen on an iOS 16 deployment target,
 // where SwiftUI's navigationDestination(item:destination:) is unavailable.
 import PackageDescription
 
