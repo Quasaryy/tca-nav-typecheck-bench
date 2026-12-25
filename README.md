@@ -34,11 +34,11 @@ reasonable time". The full tables are in [RESULTS.md](RESULTS.md).
   overloads: SwiftUI's and swift-navigation's polyfill. The patch obsoletes the polyfill where
   SwiftUI ships its own modifier, and growth becomes linear, as with the wrapper.
 
-The patch is the change proposed in
-[swift-navigation#386](https://github.com/pointfreeco/swift-navigation/pull/386). SwiftUI's modifier
-requires a `Hashable` item and the polyfill doesn't, so on iOS 17+ targets the patch is
-source-breaking for non-`Hashable` items. [IOS16Check](IOS16Check) checks that the polyfill still
-covers both kinds of items on an iOS 16 target.
+The patch is [swift-navigation#386](https://github.com/pointfreeco/swift-navigation/pull/386), which
+was merged after the 2.11.2 release. SwiftUI's modifier requires a `Hashable` item and the polyfill
+doesn't, so on iOS 17+ targets the patch is source-breaking for non-`Hashable` items.
+[IOS16Check](IOS16Check) checks that the polyfill still covers both kinds of items on an iOS 16
+target.
 
 ## Running
 
